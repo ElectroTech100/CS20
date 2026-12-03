@@ -5,9 +5,7 @@ package Mastery;
     private double carbs;
     private double fiber;
 
-    /**
-     * Constructor to initialize a Food item with price and nutrition info.
-     */
+ 
     public Food(double price, double fat, double carbs, double fiber) {
         this.price = price;
         this.fat = fat;
