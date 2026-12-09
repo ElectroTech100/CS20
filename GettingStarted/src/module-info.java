@@ -4,5 +4,5 @@
 /**
  * 
  */
-module Chapter3 {
+module GettingStarted {
 }
