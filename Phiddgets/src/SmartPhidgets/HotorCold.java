@@ -6,32 +6,38 @@ public class HotorCold {
 
     public static void main(String[] args) throws Exception {
 
-        //Create
-        HumiditySensor humiditySensor = new HumiditySensor();
+       
         TemperatureSensor temperatureSensor = new TemperatureSensor();
+        DigitalOutput redLED = new DigitalOutput();
+        DigitalOutput greenLED = new DigitalOutput();
 
-        //Open
-        humiditySensor.open(1000);
+        redLED.setHubPort(1);
+        redLED.setIsHubPortDevice(true);
+        greenLED.setHubPort(4);
+        greenLED.setIsHubPortDevice(true);
+
+        
         temperatureSensor.open(1000);
+        redLED.open(1000);
+        greenLED.open(1000);
 
-        //Use your Phidgets
+        
         while (true) {
-            double humidity = humiditySensor.getHumidity();
             double temperature = temperatureSensor.getTemperature();
 
-            if (humidity > 30) {
-                System.out.println("Humidity: " + humidity + " %RH");
-            } else if (humidity < 30) {
-                System.out.println("Humidity is low");
+      
+            System.out.println("Temperature: " + temperature + " °C");
+
+         
+            if (temperature >= 20 && temperature <= 24) {
+                greenLED.setState(true);
+                redLED.setState(false);
+            } else {
+                greenLED.setState(false);
+                redLED.setState(true);
             }
 
-            if (temperature > 21) {
-                System.out.println("Temperature: " + temperature + " °C");
-            } else if (temperature < 21) {
-                System.out.println("Room is too cold");
-            }
-
-            Thread.sleep(1500);
+            Thread.sleep(1000);
         }
     }
 }
